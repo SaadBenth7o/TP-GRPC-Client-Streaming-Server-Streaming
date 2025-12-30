@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.grpc.streaming";
+option java_outer_classname = "StreamingProto";
+
+package streaming;
+
+// Service pour le Client Streaming
+service ClientStreamingService {
+    // Le client envoie un stream de nombres, le serveur retourne la somme
+    rpc CalculateSum(stream NumberRequest) returns (SumResponse);
+    
+    // Le client envoie un stream de messages, le serveur retourne un résumé
+    rpc ProcessMessages(stream MessageRequest) returns (SummaryResponse);
+}
+
+// Service pour le Server Streaming
+service ServerStreamingService {
+    // Le serveur envoie un stream de nombres au client
+    rpc GenerateNumbers(NumberRangeRequest) returns (stream NumberResponse);
+    
+    // Le serveur envoie un stream de notifications au client
+    rpc StreamNotifications(NotificationRequest) returns (stream NotificationResponse);
+}
+
+// Messages pour Client Streaming
+message NumberRequest {
+    int32 number = 1;
+}
+
+message SumResponse {
+    int32 sum = 1;
+    int32 count = 2;
+    string message = 3;
+}
+
+message MessageRequest {
+    string content = 1;
+    int32 priority = 2;
+}
+
+message SummaryResponse {
+    int32 total_messages = 1;
+    string summary = 2;
+}
+
+// Messages pour Server Streaming
+message NumberRangeRequest {
+    int32 start = 1;
+    int32 end = 2;
+    int32 step = 3;
+}
+
+message NumberResponse {
+    int32 number = 1;
+    string timestamp = 2;
+}
+
+message NotificationRequest {
+    string topic = 1;
+    int32 count = 2;
+}
+
+message NotificationResponse {
+    string notification = 1;
+    int32 sequence = 2;
+    string timestamp = 3;
+}
+
